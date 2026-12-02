@@ -48,8 +48,8 @@ doubletThresholding <- function( d, dbr=NULL, dbr.sd=NULL, dbr.per1k=0.008,
   method <- match.arg(method)
   returnType <- match.arg(returnType)
   if(is.null(d$src)) d$src <- d$type
-  if(is.null(dbr.sd)) dbr.sd <- max(0.02,mean(0.4*.gdbr(d,dbr)))
-  dbr <- .estimateHeterotypicDbRate(d, .checkPropArg(dbr))
+  if(is.null(dbr.sd)) dbr.sd <- max(0.02,mean(0.4*.gdbr(d,dbr,dbr.per1k=dbr.per1k)))
+  dbr <- .estimateHeterotypicDbRate(d, .checkPropArg(dbr), dbr.per1k=dbr.per1k)
   if(!is.data.frame(d) && !is(d,"DFrame"))
     stop("`d` should be a data.frame with minimally the 'score' column.")
   conds <- list("optim"=c("type","score"),
@@ -206,7 +206,7 @@ doubletThresholding <- function( d, dbr=NULL, dbr.sd=NULL, dbr.per1k=0.008,
   if(!all(fields %in% colnames(d))) stop("Input misses some columns.")
   if(!is.null(d$sample))
     return(dplyr::bind_rows(lapply(split(seq_len(nrow(d)), d$sample), FUN=function(i){
-      .getDoubletStats(d[i,fields], th, dbr=dbr, dbr.sd=dbr.sd)
+      .getDoubletStats(d[i,fields], th, dbr=dbr, dbr.sd=dbr.sd, dbr.per1k=dbr.per1k)
     }), .id="sample"))
   if(is.null(dbr)) dbr <- dbr.per1k*sum(d$src=="real",na.rm=TRUE)/1000
   o <- d$mostLikelyOrigin[d$type=="real" & d$score>=th]
@@ -243,15 +243,16 @@ doubletThresholding <- function( d, dbr=NULL, dbr.sd=NULL, dbr.per1k=0.008,
   d[d$src!="artificial" | !(d$mostLikelyOrigin %in% out),]
 }
 
-.estimateHeterotypicDbRate <- function(d, dbr=NULL){
+.estimateHeterotypicDbRate <- function(d, dbr=NULL, dbr.per1k=0.008){
   d <- as.data.frame(d)
   if(!is.null(d$sample)){
     sd <- split(d[,setdiff(colnames(d),"sample")],d$sample)
     if(length(dbr)==1) dbr <- rep(dbr,length(sd))
-    if(is.null(dbr)) dbr <- unlist(lapply(sd, FUN=.gdbr))
-    return(unlist(mapply(d=sd, dbr=dbr, FUN=.estimateHeterotypicDbRate)))
+    if(is.null(dbr)) dbr <- unlist(lapply(sd, FUN=.gdbr, dbr.per1k=dbr.per1k))
+    return(unlist(mapply(d=sd, dbr=dbr, FUN=.estimateHeterotypicDbRate,
+                         MoreArgs=list(dbr.per1k=dbr.per1k))))
   }
-  dbr <- .gdbr(d, dbr=dbr)
+  dbr <- .gdbr(d, dbr=dbr, dbr.per1k=dbr.per1k)
   if(is.null(d$cluster)){
     th <- sum(d$src=="artificial")/nrow(d)
     prop.homo <- sum(d$src=="artificial" & d$score<th)/sum(d$src=="artificial")

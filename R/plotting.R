@@ -83,17 +83,19 @@ plotDoubletMap <- function(sce, colorBy="enrichment", labelBy="observed",
 #' @param dbr The expected (mean) doublet rate.
 #' @param dbr.sd The standard deviation of the doublet rate, representing the
 #' uncertainty in the estimate.
+#' @param dbr.per1k The expected proportion of doublets per 1000 cells (used
+#' if `dbr` is not given).
 #' @param do.plot Logical; whether to plot the data (otherwise will return the
 #' underlying data.frame).
 #'
 #' @return A ggplot, or a data.frame if `do.plot==FALSE`.
 #' @export
 plotThresholds <- function(d, ths=(0:100)/100, dbr=NULL, dbr.sd=NULL,
-                           do.plot=TRUE){
+                           dbr.per1k=0.008, do.plot=TRUE){
   check_installed("ggplot2")
   ths <- vapply(ths, FUN.VALUE=numeric(1), acceptNull=FALSE, FUN=.checkPropArg)
   dbr <- .checkPropArg(dbr)
-  dbr <- .gdbr(d, .estimateHeterotypicDbRate(d, dbr=dbr))
+  dbr <- .gdbr(d, .estimateHeterotypicDbRate(d, dbr=dbr, dbr.per1k=dbr.per1k))
   stopifnot(all(c("score","type","src") %in% colnames(d)))
   if(is.null(dbr.sd)) dbr.sd <- mean(0.4*dbr)
   o <- .optimThreshold(d, dbr, dbr.sd, ths=ths)
