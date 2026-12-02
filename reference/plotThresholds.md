@@ -5,7 +5,14 @@ Plots scores used for thresholding.
 ## Usage
 
 ``` r
-plotThresholds(d, ths = (0:100)/100, dbr = NULL, dbr.sd = NULL, do.plot = TRUE)
+plotThresholds(
+  d,
+  ths = (0:100)/100,
+  dbr = NULL,
+  dbr.sd = NULL,
+  dbr.per1k = 0.008,
+  do.plot = TRUE
+)
 ```
 
 ## Arguments
@@ -27,6 +34,11 @@ plotThresholds(d, ths = (0:100)/100, dbr = NULL, dbr.sd = NULL, do.plot = TRUE)
 
   The standard deviation of the doublet rate, representing the
   uncertainty in the estimate.
+
+- dbr.per1k:
+
+  The expected proportion of doublets per 1000 cells (used if \`dbr\` is
+  not given).
 
 - do.plot:
 

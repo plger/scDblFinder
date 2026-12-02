@@ -121,9 +121,9 @@ res <- amulet(fragfile, regionsToExclude=toExclude)
 
     ## Fragment file is not tabix-indexed, requiring thewhole file to be imported in memory.
 
-    ## 08:16:48 PM - Splitting and subsetting barcodes...
+    ## 10:42:24 AM - Splitting and subsetting barcodes...
 
-    ## 08:16:48 PM - Obtaining overlaps...
+    ## 10:42:24 AM - Obtaining overlaps...
 
 ``` r
 
@@ -207,37 +207,37 @@ to adjust the arguments for an example to run:
 d <- clamulet(fragfile, k=2, nfeatures=3)
 ```
 
-    ## 08:16:49 PM - Reading full fragments...
+    ## 10:42:25 AM - Reading full fragments...
 
-    ## 08:16:49 PM - Splitting and subsetting barcodes...
+    ## 10:42:25 AM - Splitting and subsetting barcodes...
 
-    ## 08:16:49 PM - Computing coverages
+    ## 10:42:25 AM - Computing coverages
 
-    ## 08:16:49 PM - Obtaining windows
+    ## 10:42:25 AM - Obtaining windows
 
-    ## 08:16:50 PM - Obtaining window counts
+    ## 10:42:25 AM - Obtaining window counts
 
-    ## 08:16:50 PM - Aggregating features
+    ## 10:42:26 AM - Aggregating features
 
     ## Warning in (function (A, nv = 5, nu = nv, maxit = 1000, work = nv + 7, reorth =
     ## TRUE, : You're computing too large a percentage of total singular values, use a
     ## standard svd instead.
 
-    ## 08:16:50 PM - Computing features for artificial doublets
+    ## 10:42:26 AM - Computing features for artificial doublets
 
-    ## 08:16:50 PM - Counting overlaps for real cells
+    ## 10:42:26 AM - Counting overlaps for real cells
 
-    ## 08:16:50 PM - Counting overlaps for artificial doublets
+    ## 10:42:26 AM - Counting overlaps for artificial doublets
 
-    ## 08:16:50 PM - Scoring network
+    ## 10:42:26 AM - Scoring network
 
-    ## 08:16:50 PM - Iterative training
+    ## 10:42:26 AM - Iterative training
 
     ## iter=0, 0 cells excluded from training.
 
     ## iter=1, 0 cells excluded from training.
 
-    ## 08:16:50 PM Done!
+    ## 10:42:26 AM Done!
 
 ``` r
 
@@ -330,7 +330,7 @@ sessionInfo()
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] scDblFinder_1.27.13         SingleCellExperiment_1.35.1
+    ##  [1] scDblFinder_1.29.1          SingleCellExperiment_1.35.1
     ##  [3] SummarizedExperiment_1.43.0 Biobase_2.73.1             
     ##  [5] GenomicRanges_1.65.0        Seqinfo_1.3.0              
     ##  [7] IRanges_2.47.2              S4Vectors_0.51.3           
